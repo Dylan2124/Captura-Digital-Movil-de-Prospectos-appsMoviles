@@ -1,8 +1,12 @@
 package com.example.capturaprospectos.ui.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.capturaprospectos.data.network.RetrofitClient
 import com.example.capturaprospectos.data.repository.ProspectoRepository
+import com.example.capturaprospectos.data.room.AppDatabase
 import com.example.capturaprospectos.data.room.ProspectoEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -10,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.example.capturaprospectos.data.sync.SyncScheduler
 
 sealed interface ProspectoUiState {
     data object Reposo : ProspectoUiState
@@ -67,5 +72,35 @@ class ProspectoViewModel(
 
     fun limpiarEstado() {
         _uiState.value = ProspectoUiState.Reposo
+    }
+
+    fun guardarProspectoSinConexion(context: Context, prospecto: ProspectoEntity) {
+        viewModelScope.launch {
+            _uiState.value = ProspectoUiState.Cargando
+            val borradorLocal = prospecto.copy(estado = ProspectoEntity.ESTADO_PENDIENTE)
+            repository.guardarSoloLocal(borradorLocal) // inserta en Room y devuelve el ID generado
+            SyncScheduler.encolarSincronizacion(context)
+            _uiState.value = ProspectoUiState.Exito("Guardado localmente. Se sincronizará al detectar red")
+        }
+    }
+
+    companion object {
+        fun factory(context: Context): ViewModelProvider.Factory {
+            val appContext = context.applicationContext
+            return object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    if (modelClass.isAssignableFrom(ProspectoViewModel::class.java)) {
+                        val db = AppDatabase.getInstance(appContext)
+                        val repo = ProspectoRepository(
+                            apiService = RetrofitClient.api,
+                            prospectoDao = db.prospectoDao()
+                        )
+                        return ProspectoViewModel(repo) as T
+                    }
+                    throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+                }
+            }
+        }
     }
 }
