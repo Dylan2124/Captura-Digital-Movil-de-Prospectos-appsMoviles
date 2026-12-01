@@ -80,6 +80,7 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 ### 🗺️ Diagramas de arquitectura
 
+```mermaid
 flowchart LR
     subgraph App["Android - MVVM"]
         UI["Jetpack Compose"] --> VM["ViewModel"]
@@ -94,4 +95,4 @@ flowchart LR
     end
 
     RETRO <-->|"HTTP / JSON"| API
-
+```
