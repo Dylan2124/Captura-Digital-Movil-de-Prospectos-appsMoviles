@@ -80,3 +80,18 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 ### 🗺️ Diagramas de arquitectura
 
+flowchart LR
+    subgraph App["Android - MVVM"]
+        UI["Jetpack Compose"] --> VM["ViewModel"]
+        VM --> REPO["Repository"]
+        REPO --> ROOM[("Room SQLite")]
+        REPO --> RETRO["Retrofit"]
+        WM["WorkManager"] --> REPO
+    end
+
+    subgraph Nube["AWS EC2 :8080"]
+        API["Spring Boot"] --> PG[("PostgreSQL")]
+    end
+
+    RETRO <-->|"HTTP / JSON"| API
+
