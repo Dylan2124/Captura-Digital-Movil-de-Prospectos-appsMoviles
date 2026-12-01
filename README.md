@@ -96,3 +96,24 @@ flowchart LR
 
     RETRO <-->|"HTTP / JSON"| API
 ```
+### 🔄 Flujo de navegación y sincronización paso a paso
+
+1. **Inicio y listado de prospectos:** El usuario abre la app y visualiza los prospectos registrados junto con su estado (`PENDIENTE` o `SINCRONIZADO`).
+2. **Registro de nuevo prospecto:** Al pulsar la opción de nuevo prospecto, se abre el formulario de captura y se validan los campos obligatorios antes de guardar.
+3. **Persistencia local (*Offline-First*):** Si los datos son válidos, se guarda en **Room (SQLite)** con estado `PENDIENTE` y regresa al listado.
+4. **Sincronización y confirmación:** Al presionar **Sincronizar ahora** (o automáticamente mediante **WorkManager** al haber red), los registros `PENDIENTE` se envían vía **Retrofit** al microservicio **Spring Boot** en EC2, se persisten en **PostgreSQL** y pasan a estado `SINCRONIZADO` en pantalla.
+
+```mermaid
+flowchart TD
+    A["1. Listado de Prospectos"] -->|"Tap Nuevo"| B["2. Formulario de Registro"]
+    B -->|"Tap Guardar"| C{"Datos validos?"}
+    C -->|"No"| D["Mostrar alerta en formulario"]
+    D --> B
+    C -->|"Si"| E["3. Guardar en Room: PENDIENTE"]
+    E --> A
+    A -->|"Sincronizar ahora / Auto"| F{"Hay red y API OK?"}
+    F -->|"No"| G["Mantener PENDIENTE y reintentar"]
+    G --> A
+    F -->|"Si"| H["4. Enviar a Spring Boot -> PostgreSQL"]
+    H --> I["Actualizar estado: SINCRONIZADO"]
+    I --> A
