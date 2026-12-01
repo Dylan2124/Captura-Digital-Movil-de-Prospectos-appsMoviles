@@ -71,10 +71,10 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 | Vista / Escena | Vista Previa | Descripción |
 | :--- | :---: | :--- |
-| **Pantalla Principal / Registro** | ![Registro de Prospectos](captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
+| **Registro Prospectos** | ![Registro de Prospectos](captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
 | **Listado y Estados (`PENDIENTE` / `SINCRONIZADO`)** | ![Listado de Prospectos](captura2.png) | Visualización de prospectos locales y sincronizados en la interfaz. |
-| **Sincronización y Respuesta del Backend** | ![Sincronización y Base de Datos](captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
-| **APK Firmado / Entorno** | ![APK Firmado](./img/captura4.png) | Generación del paquete `.apk` firmado en variante `release` o vista del entorno. |
+| **Sincronización** | ![Sincronización y Base de Datos](captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
+| **APK Firmado ** | ![APK Firmado](./img/captura4.png) | Generación del paquete `.apk` firmado en variante `release` o vista del entorno. |
 
 ---
 
