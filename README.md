@@ -75,13 +75,13 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 | Vista / Escena | Vista Previa | Descripción |
 | :--- | :---: | :--- |
-| **Guía / Presentación (`SplashScreen` / `Onboarding`)** | ![Guía y Presentación](capturas/captura_onboarding.png) | Pantalla de carga institucional y carrusel explicativo inicial (*Onboarding*). |
-| **Inicio de Sesión (`LoginScreen`)** | ![Inicio de Sesión](capturas/captura_login.png) | Autenticación del trabajador con correo corporativo y contraseña. |
-| **Registro de Cuenta (`RegistroScreen`)** | ![Registro de Cuenta](capturas/captura_registro.png) | Creación de cuenta nueva para captadores y trabajadores. |
-| **Menú Principal (`MenuScreen`)** | ![Menú Principal](capturas/captura_menu.png) | Panel de control central para navegar a formularios, listados y sincronización. |
-| **Registro Prospectos** | ![Registro de Prospectos](capturas/captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
-| **Listado y Estados (`PENDIENTE` / `SINCRONIZADO`)** | ![Listado de Prospectos](capturas/captura2.png) | Visualización de prospectos locales y sincronizados en la interfaz. |
-| **Sincronización** | ![Sincronización y Base de Datos](capturas/captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
+| **Guía / Presentación (`SplashScreen` / `Onboarding`)** | ![Guía y Presentación](./capturas/presentacion.png) | Pantalla de carga institucional y carrusel explicativo inicial (*Onboarding*). |
+| **Inicio de Sesión (`LoginScreen`)** | ![Inicio de Sesión](./capturas/Ingreso.png) | Autenticación del trabajador con correo corporativo y contraseña. |
+| **Registro de Cuenta (`RegistroScreen`)** | ![Registro de Cuenta](./capturas/RegistroCap.png) | Creación de cuenta nueva para captadores y trabajadores. |
+| **Menú Principal (`MenuScreen`)** | ![Menú Principal](./capturas/principal.png) | Panel de control central para navegar a formularios, listados y sincronización. |
+| **Registro Prospectos** | ![Registro de Prospectos](./capturas/captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
+| **Listado y Estados (`PENDIENTE` / `SINCRONIZADO`)** | ![Listado de Prospectos](./capturas/captura2.png) | Visualización de prospectos locales y sincronizados en la interfaz. |
+| **Sincronización** | ![Sincronización y Base de Datos](./capturas/captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
 | **APK Firmado** | [📦 Descargar app-release.apk (Release)](https://github.com/Dylan2124/Captura-Digital-Movil-de-Prospectos-appsMoviles/blob/main/app-release.apk?raw=true) | Generación del paquete `.apk` firmado en variante `release`. |
 
 ---
