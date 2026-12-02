@@ -74,7 +74,7 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 | **Registro Prospectos** | ![Registro de Prospectos](capturas/captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
 | **Listado y Estados (`PENDIENTE` / `SINCRONIZADO`)** | ![Listado de Prospectos](capturas/captura2.png) | Visualización de prospectos locales y sincronizados en la interfaz. |
 | **Sincronización** | ![Sincronización y Base de Datos](capturas/captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
-| **APK Firmado ** | [📦 Descargar app-release.apk (Release)](https://github.com/Dylan2124/Captura-Digital-Movil-de-Prospectos-appsMoviles/blob/main/app-release.apk?raw=true) | Generación del paquete `.apk` firmado en variante `release` o vista del entorno. |
+| APK Firmado | [📦 Descargar app-release.apk (Release)](https://github.com/Dylan2124/Captura-Digital-Movil-de-Prospectos-appsMoviles/blob/main/app-release.apk?raw=true) | Generación del paquete `.apk` firmado en variante `release` o vista del entorno. |
 
 ---
 
