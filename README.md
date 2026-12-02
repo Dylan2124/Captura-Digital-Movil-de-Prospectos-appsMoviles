@@ -58,12 +58,16 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 ### 🖥️ Pantallas y componentes principales
 
-| Pantalla / Módulo | Función dentro de la app |
-| :--- | :--- |
-| **Registro / Captura de Prospecto** | Permite ingresar los datos del prospecto y disparar el guardado inicial a través del `ViewModel` y `Repository`. |
-| **Listado / Pendientes (`PendientesScreen`)** | Muestra los prospectos registrados y permite distinguir fácilmente cuáles están `PENDIENTE` de envío y cuáles ya figuran `SINCRONIZADO`. |
-| **Motor de Sincronización (`NetworkMonitor`, `SyncScheduler`, `SincronizarProspectosWorker`)** | Detecta disponibilidad de red, programa reintentos/ejecuciones y coordina el envío por Retrofit hacia el microservicio. |
-| **Capa de Red y Persistencia (`RetrofitService`, `ProspectoDao`, `ProspectoRepository`)** | Abstrae las consultas HTTP/JSON al servidor (`http://<IP_EC2>:8080`) y las operaciones SQLite locales en Room. |
+| Pantalla / Módulo                                                                              | Función dentro de la app                                                                                                                                                    |
+|:-----------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Guía / Presentación de la aplicación)**                                                      | Muestra una animación de bienvenida institucional al abrir la app seguida de un carrusel explicativo que introduce al usuario en el flujo de trabajo corporativo y offline. |
+| **Inicio de sesion para el prospecto / Trabajador**                                            | Se requiere el gmail y contraseña para ingresar la app y asi asegurar la integridad de los cliente.                                                                         |
+| **Registro de cuenta del Trabajador (`RegistroScreen`)**                                       | Permite a los nuevos captadores o trabajadores registrarse en el sistema ingresando sus datos personales, fecha de nacimiento y credenciales corporativas para habilitar su acceso a la plataforma. |
+| **Menú Principal / Panel de Control (`MenuScreen`)**                                             | Panel central de navegación tras iniciar sesión que permite al trabajador acceder rápidamente a las opciones de nuevo formulario, lista de formularios, pendientes de sincronizar y guías externas. |
+| **Registro / Captura de Prospecto**                                                            | Permite ingresar los datos del prospecto y disparar el guardado inicial a través del `ViewModel` y `Repository`.                                                            |
+| **Listado / Pendientes (`PendientesScreen`)**                                                  | Muestra los prospectos registrados y permite distinguir fácilmente cuáles están `PENDIENTE` de envío y cuáles ya figuran `SINCRONIZADO`.                                    |
+| **Motor de Sincronización (`NetworkMonitor`, `SyncScheduler`, `SincronizarProspectosWorker`)** | Detecta disponibilidad de red, programa reintentos/ejecuciones y coordina el envío por Retrofit hacia el microservicio.                                                     |
+| **Capa de Red y Persistencia (`RetrofitService`, `ProspectoDao`, `ProspectoRepository`)**      | Abstrae las consultas HTTP/JSON al servidor (`http://<IP_EC2>:8080`) y las operaciones SQLite locales en Room.                                                              |
 
 ---
 
@@ -71,10 +75,14 @@ La solución combina una **aplicación Android nativa bajo arquitectura MVVM** c
 
 | Vista / Escena | Vista Previa | Descripción |
 | :--- | :---: | :--- |
+| **Guía / Presentación (`SplashScreen` / `Onboarding`)** | ![Guía y Presentación](capturas/captura_onboarding.png) | Pantalla de carga institucional y carrusel explicativo inicial (*Onboarding*). |
+| **Inicio de Sesión (`LoginScreen`)** | ![Inicio de Sesión](capturas/captura_login.png) | Autenticación del trabajador con correo corporativo y contraseña. |
+| **Registro de Cuenta (`RegistroScreen`)** | ![Registro de Cuenta](capturas/captura_registro.png) | Creación de cuenta nueva para captadores y trabajadores. |
+| **Menú Principal (`MenuScreen`)** | ![Menú Principal](capturas/captura_menu.png) | Panel de control central para navegar a formularios, listados y sincronización. |
 | **Registro Prospectos** | ![Registro de Prospectos](capturas/captura1.png) | Formulario o vista inicial para capturar un nuevo prospecto en la app. |
 | **Listado y Estados (`PENDIENTE` / `SINCRONIZADO`)** | ![Listado de Prospectos](capturas/captura2.png) | Visualización de prospectos locales y sincronizados en la interfaz. |
 | **Sincronización** | ![Sincronización y Base de Datos](capturas/captura3.png) | Estado tras sincronizar con Spring Boot y persistencia en PostgreSQL. |
-| APK Firmado | [📦 Descargar app-release.apk (Release)](https://github.com/Dylan2124/Captura-Digital-Movil-de-Prospectos-appsMoviles/blob/main/app-release.apk?raw=true) | Generación del paquete `.apk` firmado en variante `release` o vista del entorno. |
+| **APK Firmado** | [📦 Descargar app-release.apk (Release)](https://github.com/Dylan2124/Captura-Digital-Movil-de-Prospectos-appsMoviles/blob/main/app-release.apk?raw=true) | Generación del paquete `.apk` firmado en variante `release`. |
 
 ---
 
